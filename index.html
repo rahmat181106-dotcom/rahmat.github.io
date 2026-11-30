@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV & Portofolio - Rahmat Hidayat</title>
+    <title>Portofolio & CV - Rahmat Hidayat</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         :root {
-            --bg-awal: #f4f7f6;
-            --bg-putih: #ffffff;
-            --biru-utama: #007bff;
-            --biru-lembut: rgba(0, 123, 255, 0.08);
-            --teks-gelap: #2c3e50;
-            --teks-isi: #333333;
-            --teks-redup: #64748b;
-            --garis-tipis: #e2e8f0;
+            --utama: #2563eb;
+            --utama-soft: rgba(37, 99, 235, 0.1);
+            --latar: #f8fafc;
+            --teks: #1e293b;
+            --redup: #64748b;
+            --garis: #e2e8f0;
         }
 
         html {
@@ -23,335 +21,354 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-awal);
-            color: var(--teks-isi);
-            margin: 0;
-            padding-top: 74px;
-            padding-bottom: 36px;
+            background-color: var(--latar);
+            color: var(--teks);
+            padding-top: 66px;
         }
 
         section[id], div[id] {
-            scroll-margin-top: 84px;
-        }
-
-        .navbar {
-            background-color: #212529 !important;
+            scroll-margin-top: 78px;
         }
 
         .navbar-brand {
             font-weight: 700;
-            letter-spacing: 0.3px;
+            color: var(--utama) !important;
         }
 
-        /* Kartu Pembuka Split */
-        .hero-card {
-            background-color: var(--bg-putih);
-            border: 1px solid var(--garis-tipis);
-            border-top: 4px solid var(--biru-utama);
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-        }
-
-        .profile-photo {
-            width: 136px;
-            height: 136px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--biru-utama);
-        }
-
-        .chip-biru {
-            background-color: var(--biru-lembut);
-            color: var(--biru-utama);
-            font-weight: 600;
-            font-size: 0.8rem;
-            padding: 5px 12px;
-            border-radius: 999px;
+        .judul-bagian {
+            font-weight: 700;
+            color: #0f172a;
             display: inline-block;
-        }
-
-        /* Kartu Konten */
-        .surface-card {
-            background-color: var(--bg-putih);
-            border: 1px solid var(--garis-tipis);
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .section-heading {
-            color: var(--teks-gelap);
-            font-size: 1.05rem;
-            font-weight: 700;
-            border-left: 4px solid var(--biru-utama);
-            padding-left: 10px;
-            margin-bottom: 16px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-
-        /* Tabel Data Pribadi */
-        .biodata-table {
-            margin-bottom: 0;
-            color: var(--teks-isi);
-        }
-
-        .biodata-table td {
-            padding: 8px 6px;
-            vertical-align: top;
-            border-color: #eef2f6;
-            font-size: 0.93rem;
-        }
-
-        .biodata-table td:first-child {
-            width: 38%;
-            font-weight: 600;
-            color: var(--teks-gelap);
-        }
-
-        .biodata-table td:nth-child(2) {
-            width: 5%;
-            text-align: center;
-            color: var(--biru-utama);
-            font-weight: 700;
-        }
-
-        /* Accordion */
-        .accordion-item {
-            border: 1px solid var(--garis-tipis);
-            border-radius: 10px !important;
-            overflow: hidden;
+            padding-bottom: 7px;
+            border-bottom: 3px solid var(--utama);
             margin-bottom: 10px;
         }
 
-        .accordion-button {
-            font-weight: 600;
-            color: var(--teks-gelap);
-            background-color: #f8fafc;
-            box-shadow: none !important;
+        /* Hero Carousel */
+        .banner-slide {
+            position: relative;
+            height: 360px;
+            background-color: #0f172a;
         }
 
-        .accordion-button:not(.collapsed) {
-            background-color: var(--biru-lembut);
-            color: var(--biru-utama);
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.42;
         }
 
-        /* Carousel Album */
-        .album-box img {
-            height: 300px;
+        .banner-teks {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.45);
+        }
+
+        /* Kartu */
+        .kartu-bersih {
+            background-color: #ffffff;
+            border: 1px solid var(--garis);
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .foto-profil {
+            width: 132px;
+            height: 132px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--utama-soft);
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 999px;
+            background-color: #e2e8f0;
+        }
+
+        .kartu-galeri {
+            background-color: #ffffff;
+            border: 1px solid var(--garis);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .kartu-galeri img {
+            height: 205px;
             width: 100%;
             object-fit: cover;
         }
 
-        .album-footer {
-            background-color: #f8fafc;
-            border-top: 1px solid var(--garis-tipis);
-            padding: 10px 16px;
-            font-size: 0.88rem;
-            color: var(--teks-redup);
-        }
-
-        /* Kotak Kontak */
-        .contact-box {
-            border: 1px solid var(--garis-tipis);
+        .kartu-kontak {
+            background-color: #ffffff;
+            border: 1px solid var(--garis);
             border-radius: 12px;
-            padding: 16px;
-            background-color: #fbfcfd;
+            padding: 20px;
+            text-align: center;
             height: 100%;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
         }
 
-        @media (max-width: 576px) {
-            .album-box img {
-                height: 220px;
+        .ikon-bulat {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: 700;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            .banner-slide {
+                height: 280px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top border-bottom shadow-sm">
         <div class="container">
-            <a class="navbar-brand" href="#top-area">Portofolio Rahmat</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navUtama">
+            <a class="navbar-brand" href="#beranda">&lt;/&gt; Rahmat Hidayat</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navUtama">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                    <li class="nav-item"><a class="nav-link active" href="#top-area">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#bio-card">Data Pribadi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#accordion-card">Riwayat &amp; Hobi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#album-card">Album</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#kontak-card">Kontak</a></li>
-                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                        <button type="button" id="btnToggleBio" class="btn btn-outline-info btn-sm">
-                            Sembunyikan Bio
-                        </button>
-                    </li>
+            <div class="collapse navbar-collapse" id="menuNav">
+                <ul class="navbar-nav ms-auto gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profil">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Galeri Foto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pendidikan">Pendidikan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#info-lain">Info Lain</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container" id="top-area">
-
-        <!-- Header / Profil Split -->
-        <header class="hero-card p-4 p-md-5 mb-4">
-            <div class="row align-items-center g-4">
-                <div class="col-md-auto text-center">
-                    <img src="PROFILE.jpg" alt="Foto Profil Rahmat Hidayat" class="profile-photo">
-                </div>
-                <div class="col-md">
-                    <div class="d-flex flex-wrap gap-2 mb-2">
-                        <span class="chip-biru">Curriculum Vitae &amp; Portofolio</span>
-                        <span class="chip-biru">Politeknik Manahijul Huda</span>
-                    </div>
-                    <h1 class="h2 fw-bold mb-2" style="color: var(--teks-gelap);">Rahmat Hidayat</h1>
-                    <p class="mb-3" style="color: var(--teks-redup);">
-                        Mahasiswa yang aktif mempelajari pengembangan web, pemrograman, basis data, serta editing foto &amp; media. Berdomisili di Majalengka.
-                    </p>
-                    <div class="p-3 rounded-3" style="background-color: var(--biru-lembut); border-left: 3px solid var(--biru-utama);">
-                        <span class="small fw-semibold" style="color: var(--teks-gelap);">Motivation:</span>
-                        <span class="small fst-italic ms-1">"Never Give Up."</span>
-                    </div>
+    <!-- Hero Carousel -->
+    <div id="beranda" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#beranda" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#beranda" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#beranda" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active banner-slide">
+                <img src="P.jpg" alt="Slide 1">
+                <div class="banner-teks">
+                    <h1 class="display-6 fw-bold mb-2">Rahmat Hidayat</h1>
+                    <p class="mb-3">Mahasiswa Politeknik Manahijul Huda &bull; Web &amp; Editing</p>
+                    <a href="#profil" class="btn btn-primary px-4">Lihat Profil Lengkap &darr;</a>
                 </div>
             </div>
-        </header>
-
-        <!-- Baris Utama: Data Pribadi (Kiri) & Accordion (Kanan) -->
-        <div class="row g-4 mb-4">
-            <div class="col-lg-6">
-                <section id="bio-card" class="surface-card p-4 h-100">
-                    <h2 class="section-heading">Data Pribadi</h2>
-                    <div id="bioSection">
-                        <table class="table biodata-table">
-                            <tbody>
-                                <tr>
-                                    <td>Nama</td>
-                                    <td>:</td>
-                                    <td>Rahmat Hidayat</td>
-                                </tr>
-                                <tr>
-                                    <td>Tempat, Tgl Lahir</td>
-                                    <td>:</td>
-                                    <td>Tanjung Enim, 18 November 2006</td>
-                                </tr>
-                                <tr>
-                                    <td>Jenis Kelamin</td>
-                                    <td>:</td>
-                                    <td>Laki-Laki</td>
-                                </tr>
-                                <tr>
-                                    <td>Agama</td>
-                                    <td>:</td>
-                                    <td>Islam</td>
-                                </tr>
-                                <tr>
-                                    <td>Alamat</td>
-                                    <td>:</td>
-                                    <td>Majalengka</td>
-                                </tr>
-                                <tr>
-                                    <td>Nomor Telepon</td>
-                                    <td>:</td>
-                                    <td>0857-9786-2959</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
+            <div class="carousel-item banner-slide">
+                <img src="Tb.jpg" alt="Slide 2">
+                <div class="banner-teks">
+                    <h2 class="h1 fw-bold mb-2">CV &amp; Portofolio Web</h2>
+                    <p class="mb-3">Belajar Pengembangan Web, Basis Data &amp; Desain Kreatif</p>
+                    <a href="#galeri" class="btn btn-outline-light px-4">Ke Galeri Foto</a>
+                </div>
             </div>
-
-            <div class="col-lg-6">
-                <section id="accordion-card" class="surface-card p-4 h-100">
-                    <h2 class="section-heading">Riwayat Pendidikan &amp; Hobi</h2>
-
-                    <div class="accordion" id="cvAccordion">
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePendidikan" aria-expanded="true">
-                                    Riwayat Pendidikan
-                                </button>
-                            </h3>
-                            <div id="collapsePendidikan" class="accordion-collapse collapse show" data-bs-parent="#cvAccordion">
-                                <div class="accordion-body">
-                                    <ul class="mb-0 ps-3">
-                                        <li class="mb-1"><strong>Politeknik Manahijul Huda</strong> (2025 – Sekarang)</li>
-                                        <li class="mb-1"><strong>SMAT Manahijul Huda</strong> (2022 – 2025)</li>
-                                        <li class="mb-1"><strong>SMPN 1 Malausma</strong> (2019 – 2022)</li>
-                                        <li><strong>SDN 20 Lawang Kidul</strong> (2013 – 2019)</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHobi">
-                                    Hobi
-                                </button>
-                            </h3>
-                            <div id="collapseHobi" class="accordion-collapse collapse" data-bs-parent="#cvAccordion">
-                                <div class="accordion-body">
-                                    <strong>Play Video Game</strong><br>
-                                    <strong>Editing</strong>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSkill">
-                                    Keahlian &amp; Tools
-                                </button>
-                            </h3>
-                            <div id="collapseSkill" class="accordion-collapse collapse" data-bs-parent="#cvAccordion">
-                                <div class="accordion-body">
-                                    HTML, CSS, Bootstrap, JavaScript, jQuery, Python, SQLite, serta editing gambar &amp; dokumen.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+            <div class="carousel-item banner-slide">
+                <img src="Manfes.jpg" alt="Slide 3">
+                <div class="banner-teks">
+                    <h2 class="h1 fw-bold mb-2">"Never Give Up"</h2>
+                    <p class="mb-3">Konsisten berproses dan mengembangkan kemampuan</p>
+                    <a href="#kontak" class="btn btn-primary px-4">Kontak</a>
+                </div>
             </div>
         </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#beranda" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#beranda" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
 
-        <!-- Baris Kedua: Carousel Album (Lebar) & Kontak (Samping) -->
-        <div class="row g-4">
-            <div class="col-lg-7">
-                <section id="album-card" class="surface-card overflow-hidden">
-                    <div class="p-4 pb-3 d-flex justify-content-between align-items-center">
-                        <h2 class="section-heading mb-0">Album</h2>
-                        <div class="d-flex gap-2">
-                            <button class="btn btn-outline-primary btn-sm" type="button" data-bs-target="#carouselAlbum" data-bs-slide="prev">&#10094;</button>
-                            <button class="btn btn-outline-primary btn-sm" type="button" data-bs-target="#carouselAlbum" data-bs-slide="next">&#10095;</button>
+    <div class="container py-4">
+
+        <!-- Alert Info -->
+        <div class="alert alert-info alert-dismissible fade show mb-5" role="alert">
+            Selamat datang di halaman <strong>CV &amp; Portofolio</strong> milik <strong>Rahmat Hidayat</strong>.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+
+        <!-- Profil Pribadi -->
+        <section id="profil" class="mb-5">
+            <h2 class="judul-bagian">Profil Pribadi</h2>
+            <p class="text-muted mb-4">Informasi singkat diri, biodata, dan kemampuan utama:</p>
+
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-4">
+                    <div class="kartu-bersih p-4 text-center">
+                        <img src="PROFILE.jpg" alt="Foto Profil Rahmat Hidayat" class="foto-profil mb-3">
+                        <h3 class="h5 fw-bold mb-1">Rahmat Hidayat</h3>
+                        <p class="text-primary small fw-semibold mb-1">Mahasiswa</p>
+                        <p class="text-muted small mb-3">Politeknik Manahijul Huda</p>
+
+                        <button type="button" id="btnToggleBio" class="btn btn-outline-primary btn-sm w-100 mb-3">
+                            Sembunyikan/Tampilkan Bio
+                        </button>
+
+                        <div id="bioDetail" class="text-start small border-top pt-3">
+                            <p class="mb-1"><strong>TTL:</strong> Tanjung Enim, 18 Nov 2006</p>
+                            <p class="mb-1"><strong>Jenis Kelamin:</strong> Laki-Laki</p>
+                            <p class="mb-1"><strong>Agama:</strong> Islam</p>
+                            <p class="mb-1"><strong>Alamat:</strong> Majalengka</p>
+                            <p class="mb-0"><strong>Telepon:</strong> 0857-9786-2959</p>
                         </div>
                     </div>
+                </div>
 
-                    <div id="carouselAlbum" class="carousel slide album-box" data-bs-ride="carousel">
-                        <div class="carousel-inner">
-                            <div class="carousel-item active">
-                                <img src="P.jpg" alt="Foto 1">
-                                <div class="album-footer">Foto 1 &mdash; Dokumentasi</div>
+                <div class="col-lg-8">
+                    <div class="kartu-bersih p-4">
+                        <p class="mb-3">
+                            Halo! Saya <strong>Rahmat Hidayat</strong>, mahasiswa aktif di <strong>Politeknik Manahijul Huda</strong> yang berdomisili di Majalengka.
+                        </p>
+                        <p class="mb-4">
+                            Saya memiliki ketertarikan pada pembuatan halaman web, pemrograman dasar, pengelolaan basis data, serta editing foto dan konten visual.
+                        </p>
+
+                        <h3 class="h6 fw-bold mb-3">Kemampuan Utama:</h3>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                <span>Web Development (HTML, CSS, Bootstrap, JS, jQuery)</span>
+                                <span>85%</span>
                             </div>
-                            <div class="carousel-item">
-                                <img src="Tb.jpg" alt="Foto 2">
-                                <div class="album-footer">Foto 2 &mdash; Dokumentasi</div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" style="width: 85%;"></div>
                             </div>
-                            <div class="carousel-item">
-                                <img src="Manfes.jpg" alt="Foto 3">
-                                <div class="album-footer">Foto 3 &mdash; Dokumentasi</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                <span>Editing &amp; Desain Kreatif</span>
+                                <span>82%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 82%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                <span>Programming &amp; Database (Python, SQLite)</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                <span>Office &amp; Sistem Dasar</span>
+                                <span>78%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" style="width: 78%;"></div>
                             </div>
                         </div>
                     </div>
-                </section>
+                </div>
             </div>
+        </section>
 
-            <div class="col-lg-5">
-                <section id="kontak-card" class="surface-card p-4 h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <h2 class="section-heading">Kontak &amp; Profil</h2>
-                        <div class="row g-3">
-                            <div class="col-12">
-                                <div class="contact-box">
-                                    <div class="small text-muted">Telepon / WhatsApp</div>
-                                    <div class="fw-semibold mt-1 mb-2">0857-9786-295
+        <!-- Galeri Foto -->
+        <section id="galeri" class="mb-5">
+            <h2 class="judul-bagian">Galeri Foto</h2>
+            <p class="text-muted mb-4">Kumpulan foto dan dokumentasi:</p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="kartu-galeri h-100">
+                        <img src="P.jpg" alt="Foto 1">
+                        <div class="p-3">
+                            <span class="badge bg-primary mb-2">Dokumentasi</span>
+                            <h3 class="h6 fw-bold mb-1">Foto 1</h3>
+                            <p class="text-muted small mb-0">Dokumentasi kegiatan dan momen pribadi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="kartu-galeri h-100">
+                        <img src="Tb.jpg" alt="Foto 2">
+                        <div class="p-3">
+                            <span class="badge bg-info text-dark mb-2">Visual</span>
+                            <h3 class="h6 fw-bold mb-1">Foto 2</h3>
+                            <p class="text-muted small mb-0">Arsip gambar dan materi visual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="kartu-galeri h-100">
+                        <img src="Manfes.jpg" alt="Foto 3">
+                        <div class="p-3">
+                            <span class="badge bg-success mb-2">Galeri</span>
+                            <h3 class="h6 fw-bold mb-1">Foto 3</h3>
+                            <p class="text-muted small mb-0">Dokumentasi tambahan pada portofolio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Riwayat Pendidikan -->
+        <section id="pendidikan" class="mb-5">
+            <h2 class="judul-bagian">Riwayat Pendidikan</h2>
+            <p class="text-muted mb-3">Jenjang pendidikan yang pernah dan sedang ditempuh:</p>
+
+            <div class="kartu-bersih p-3 p-md-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Jenjang / Nama Sekolah</th>
+                                <th>Tahun Masuk</th>
+                                <th>Tahun Lulus</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-semibold">Politeknik Manahijul Huda</td>
+                                <td>2025</td>
+                                <td>Sekarang</td>
+                                <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">Mahasiswa Aktif</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">SMAT Manahijul Huda</td>
+                                <td>2022</td>
+                                <td>2025</td>
+                                <td><span class="badge bg-success-subtle text-success border border-success-subtle">Lulus (IPS)</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">SMPN 1 Malausma</td>
+                                <td>2019</td>
+                                <td>2022</td>
+                                <td><span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Lulus</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">SDN 20 Lawang Kidul</td>
+                                <td>2013</td>
