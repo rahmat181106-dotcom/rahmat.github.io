@@ -3,211 +3,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Rahmat Hidayat</title>
-    <!-- Bootstrap CSS CDN -->
+    <title>CV Portofolio - Rahmat Hidayat</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f7f6;
             color: #333;
             margin: 0;
-            padding-top: 70px; /* Jarak untuk fixed navbar */
+            padding-top: 76px;
             padding-bottom: 40px;
         }
 
+        section[id], div[id] {
+            scroll-margin-top: 85px;
+        }
+
         .cv-container {
-            max-width: 650px;
+            max-width: 720px;
             margin: 0 auto;
             background-color: #ffffff;
-            padding: 30px 40px;
+            padding: 32px 40px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
         .header {
             text-align: center;
-            border-bottom: 2px solid #007bff;
+            border-bottom: 2px solid #0d6efd;
             padding-bottom: 20px;
             margin-bottom: 25px;
         }
 
         .profile-img {
-            width: 150px;
-            height: 150px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid #007bff;
+            border: 4px solid #0d6efd;
             margin-bottom: 15px;
         }
 
         h1 {
             margin: 0;
-            color: #2c3e50;
+            color: #212529;
             font-size: 26px;
-            letter-spacing: 1px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
 
         h2 {
-            color: #007bff;
-            font-size: 18px;
-            border-left: 4px solid #007bff;
+            color: #0d6efd;
+            font-size: 17px;
+            font-weight: 700;
+            border-left: 4px solid #0d6efd;
             padding-left: 10px;
-            margin-top: 25px;
-            margin-bottom: 15px;
+            margin-top: 24px;
+            margin-bottom: 14px;
             text-transform: uppercase;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 10px;
-        }
-
-        td {
-            padding: 8px 5px;
+        .table-data td {
+            padding: 7px 6px;
             vertical-align: top;
         }
 
         .table-data td:first-child {
-            width: 35%;
+            width: 36%;
             font-weight: 600;
-            color: #555;
+            color: #495057;
         }
 
         .table-data td:nth-child(2) {
-            width: 5%;
+            width: 4%;
             text-align: center;
+        }
+
+        .carousel-item img {
+            height: 340px;
+            object-fit: cover;
+        }
+
+        @media (max-width: 576px) {
+            .cv-container {
+                padding: 24px 20px;
+            }
+            .carousel-item img {
+                height: 220px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. Navigation Bar (Sesuai Soal 2d) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <!-- 1. Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
         <div class="container">
-            <a class="navbar-brand" href="#">Portofolio Rahmat</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <a class="navbar-brand fw-semibold" href="#topSection">Portofolio Rahmat</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" id="btnToggleBio">Sembunyikan/Tampilkan Bio</a></li>
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link active" href="#topSection">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bioSection">Data Pribadi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#infoAccordion">Profil &amp; Hobi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#albumSection">Album</a></li>
+                    <li class="nav-item mt-2 mt-lg-0">
+                        <button class="btn btn-outline-light btn-sm" type="button" id="btnToggleBio">Sembunyikan Bio</button>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
-    
-    <!-- Kotak Putih Utama -->
-    <div class="cv-container">
 
-        <!-- Header / Foto & Judul -->
+    <div class="cv-container" id="topSection">
+
+        <!-- Header -->
         <div class="header">
-            <img src="PROFILE.jpg" alt="Foto Profil Rahmat Hidayat" class="profile-img" />
-            <h1>RIWAYAT HIDUP</h1>
+            <img src="PROFILE.jpg" alt="Foto Profil Rahmat Hidayat" class="profile-img">
+            <h1>CURRICULUM VITAE &amp; PORTOFOLIO</h1>
+            <p class="text-muted mb-0">Rahmat Hidayat &bull; Mahasiswa &amp; Web Enthusiast</p>
         </div>
 
-        <!-- 2. Table Data Pribadi (Sesuai Soal 2b) -->
+        <!-- 2. Tabel Data Pribadi -->
         <div id="bioSection">
             <h2>Data Pribadi</h2>
-            <table class="table table-data">
-                <tr>
-                    <td>Nama</td>
-                    <td>:</td>
-                    <td>Rahmat Hidayat</td>
-                </tr>
-                <tr>
-                    <td>Tempat, Tanggal Lahir</td>
-                    <td>:</td>
-                    <td>Tanjung Enim, 18 November 2006</td>
-                </tr>
-                <tr>
-                    <td>Jenis Kelamin</td>
-                    <td>:</td>
-                    <td>Laki-Laki</td>
-                </tr>
-                <tr>
-                    <td>Agama</td>
-                    <td>:</td>
-                    <td>Islam</td>
-                </tr>
-                <tr>
-                    <td>Alamat</td>
-                    <td>:</td>
-                    <td>Majalengka</td>
-                </tr>
-                <tr>
-                    <td>Nomor Telepon</td>
-                    <td>:</td>
-                    <td>0857-9786-2959</td>
-                </tr>
+            <table class="table table-borderless table-data mb-0">
+                <tbody>
+                    <tr>
+                        <td>Nama</td>
+                        <td>:</td>
+                        <td>Rahmat Hidayat</td>
+                    </tr>
+                    <tr>
+                        <td>Tempat, Tanggal Lahir</td>
+                        <td>:</td>
+                        <td>Tanjung Enim, 18 November 2006</td>
+                    </tr>
+                    <tr>
+                        <td>Jenis Kelamin</td>
+                        <td>:</td>
+                        <td>Laki-Laki</td>
+                    </tr>
+                    <tr>
+                        <td>Agama</td>
+                        <td>:</td>
+                        <td>Islam</td>
+                    </tr>
+                    <tr>
+                        <td>Alamat</td>
+                        <td>:</td>
+                        <td>Majalengka</td>
+                    </tr>
+                    <tr>
+                        <td>Nomor Telepon</td>
+                        <td>:</td>
+                        <td>0857-9786-2959</td>
+                    </tr>
+                </tbody>
             </table>
         </div>
 
-        <!-- 3. Collapsible / Accordion (Sesuai Soal 2c) -->
-        <div class="accordion mt-4">
-          <details class="accordion-item" name="accordionExample" open>
-            <summary class="accordion-header p-3 bg-light fw-bold" style="cursor: pointer;">
-              Riwayat Pendidikan
-            </summary>
-            <div class="accordion-body p-3">
-              <strong>SDN 20 Lawang Kidul<br>SMPN 1 Malausma<br>SMAT Manahijul Huda</strong>
+        <!-- 3. Collapsible / Accordion Bootstrap -->
+        <div class="accordion mt-4" id="infoAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header m-0 border-0 p-0" style="text-transform:none;">
+                    <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePendidikan" aria-expanded="true" aria-controls="collapsePendidikan">
+                        Riwayat Pendidikan
+                    </button>
+                </h2>
+                <div id="collapsePendidikan" class="accordion-collapse collapse show" data-bs-parent="#infoAccordion">
+                    <div class="accordion-body">
+                        <ul class="mb-0">
+                            <li><strong>Politeknik Manahijul Huda</strong> (2025 – Sekarang)</li>
+                            <li><strong>SMAT Manahijul Huda</strong> (2022 – 2025)</li>
+                            <li><strong>SMPN 1 Malausma</strong> (2019 – 2022)</li>
+                            <li><strong>SDN 20 Lawang Kidul</strong> (2013 – 2019)</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-          </details>
-          <details class="accordion-item mt-2" name="accordionExample">
-            <summary class="accordion-header p-3 bg-light fw-bold" style="cursor: pointer;">
-              Hobi
-            </summary>
-            <div class="accordion-body p-3">
-              <strong>Play Video Game<br>Editing</strong>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header m-0 border-0 p-0" style="text-transform:none;">
+                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseKeahlian" aria-expanded="false" aria-controls="collapseKeahlian">
+                        Keahlian &amp; Hobi
+                    </button>
+                </h2>
+                <div id="collapseKeahlian" class="accordion-collapse collapse" data-bs-parent="#infoAccordion">
+                    <div class="accordion-body">
+                        <p class="mb-1"><strong>Keahlian:</strong> HTML, CSS, Bootstrap, JavaScript, jQuery, Python, desain grafis &amp; editing.</p>
+                        <p class="mb-0"><strong>Hobi:</strong> Play Video Game, Editing.</p>
+                    </div>
+                </div>
             </div>
-          </details>
         </div>
 
-        <!-- 4. Carousel (Sesuai Soal 2a) -->
-        <div id="carouselStacked" class="carousel slide mt-4" data-bs-ride="carousel">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h5 class="mb-0">Album</h5>
-            <div>
-              <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-target="#carouselStacked" data-bs-slide="prev">❮</button>
-              <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-target="#carouselStacked" data-bs-slide="next">❯</button>
+        <!-- 4. Carousel Album -->
+        <div id="albumSection" class="mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="m-0">Album &amp; Dokumentasi</h2>
+                <div>
+                    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-target="#carouselAlbum" data-bs-slide="prev" aria-label="Slide Sebelumnya">&#10094;</button>
+                    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-target="#carouselAlbum" data-bs-slide="next" aria-label="Slide Berikutnya">&#10095;</button>
+                </div>
             </div>
-          </div>
-          <div class="carousel-inner rounded-3">
-            <div class="carousel-item active">
-              <img src="P.jpg" class="d-block w-100" alt="Foto 1">
-            </div>
-            <div class="carousel-item">
-              <img src="Tb.jpg" class="d-block w-100" alt="Foto 2">
-            </div>
-            <div class="carousel-item">
-              <img src="Manfes.jpg" class="d-block w-100" alt="Foto 3">
-            </div>
-          </div>
-        </div>  
 
-        <!-- Card Tambahan Estetik -->
-        <section class="card mt-4 p-3 shadow-sm" style="max-width: 100%;">
-          <div class="card-body">
-            <h4 class="card-title">Motivation</h4>
-            <p class="card-text">"Never Give Up".</p>
-          </div>
+            <div id="carouselAlbum" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner rounded-3 shadow-sm">
+                    <div class="carousel-item active">
+                        <img src="P.jpg" class="d-block w-100" alt="Dokumentasi 1">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Tb.jpg" class="d-block w-100" alt="Dokumentasi 2">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Manfes.jpg" class="d-block w-100" alt="Dokumentasi 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Motivasi -->
+        <section class="card mt-4 border-0 bg-light shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title fw-bold mb-1">Motivation</h5>
+                <p class="card-text fst-italic mb-0">"Never Give Up."</p>
+            </div>
         </section>
 
-    </div><!-- Penutup Kontainer Utama -->
+    </div>
 
-    <!-- jQuery CDN & Bootstrap JS -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- 5. Animasi jQuery (Sesuai Soal Nomor 3) -->
+
+    <!-- 5. Animasi jQuery -->
     <script>
-        $(document).ready(function(){
-            $("#btnToggleBio").click(function(e){
-                e.preventDefault();
-                // Menggunakan efek animasi fadeToggle untuk menyembunyikan/menampilkan data pribadi
-                $("#bioSection").fadeToggle("slow");
+        $(document).ready(function () {
+            $("#btnToggleBio").on("click", function () {
+                const $btn = $(this);
+                $("#bioSection").fadeToggle("slow", function () {
+                    if ($("#bioSection").is(":visible")) {
+                        $btn.text("Sembunyikan Bio");
+                    } else {
+                        $btn.text("Tampilkan Bio");
+                    }
+                });
             });
         });
     </script>
