@@ -440,7 +440,61 @@
                             </thead>
                             <tbody id="tabelPendidikanBody">
                                 <tr>
-                                    <td colspan="4" class="text-center text-muted py-3">Memuat data...</td>
+                                    <td class="fw-semibold">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <svg class="ikon-jenjang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                            </svg>
+                                            <span>SDN 20 Lawang Kidul</span>
+                                        </div>
+                                    </td>
+                                    <td>2013</td>
+                                    <td>2019</td>
+                                    <td><span class="badge bg-success-subtle text-success border border-success-subtle">Lulus</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <svg class="ikon-jenjang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                            </svg>
+                                            <span>SMPN 1 Malausma</span>
+                                        </div>
+                                    </td>
+                                    <td>2019</td>
+                                    <td>2022</td>
+                                    <td><span class="badge bg-success-subtle text-success border border-success-subtle">Lulus</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <svg class="ikon-jenjang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                            </svg>
+                                            <span>SMAT Manahijul Huda</span>
+                                        </div>
+                                    </td>
+                                    <td>2022</td>
+                                    <td>2025</td>
+                                    <td><span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Jurusan IPS</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <svg class="ikon-jenjang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M3 21h18"></path>
+                                                <path d="M5 21V7l7-4 7 4v14"></path>
+                                                <path d="M9 21v-6h6v6"></path>
+                                            </svg>
+                                            <span>Politeknik Manahijul Huda</span>
+                                        </div>
+                                    </td>
+                                    <td>2025</td>
+                                    <td>2029</td>
+                                    <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">Sedang Menempuh Pendidikan</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -597,11 +651,11 @@
                     throw new Error("sql-wasm.js belum termuat.");
                 }
 
-                const SQL = await initSqlJs({
-                    locateFile: file => file
-                });
+                const [SQL, response] = await Promise.all([
+                    initSqlJs({ locateFile: file => file }),
+                    fetch("riwayat_pendidikan.db")
+                ]);
 
-                const response = await fetch("riwayat_pendidikan.db");
                 if (!response.ok) {
                     throw new Error("Gagal mengambil riwayat_pendidikan.db (status " + response.status + ")");
                 }
@@ -613,11 +667,10 @@
                 db.close();
 
                 if (!hasil.length || !hasil[0].values.length) {
-                    tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Belum ada data pada tabel riwayat.</td></tr>`;
                     return;
                 }
 
-                const barisHtml = hasil[0].values.map(row => {
+                tbody.innerHTML = hasil[0].values.map(row => {
                     const [sekolah, masuk, lulus, ket] = row;
                     return `
                         <tr>
@@ -633,13 +686,12 @@
                         </tr>
                     `;
                 }).join("");
-
-                tbody.innerHTML = barisHtml;
             } catch (err) {
                 console.error(err);
-                tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger py-3">Gagal memuat database: ${escapeHtml(err.message)}</td></tr>`;
             }
         }
+
+        muatRiwayatPendidikan();
 
         $(document).ready(function () {
             $("#btnToggleBio").on("click", function () {
@@ -654,8 +706,6 @@
                     }
                 });
             });
-
-            muatRiwayatPendidikan();
         });
     </script>
 </body>
